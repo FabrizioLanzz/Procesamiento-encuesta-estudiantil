@@ -1,6 +1,6 @@
 # Preprocesamiento de datos — Encuesta estudiantil
 
-Notebook de análisis y limpieza de una encuesta institucional (Google Forms u origen similar), implementado en Python con **pandas** y **numpy**. El flujo replica un **ETL básico**: extracción desde CSV, transformación (renombrado de columnas, tratamiento de nulos, reglas condicionales) y carga a archivos CSV intermedios y finales.
+Notebook de análisis y limpieza de una encuesta institucional (Google Forms), implementado en Python con **pandas** y **numpy**. El flujo replica un **ETL básico**: extracción desde CSV, transformación (renombrado de columnas, tratamiento de nulos, reglas condicionales) y carga a archivos CSV intermedios y finales.
 
 **Repositorio:** [fabrizio-lanzetti/Preprocesamiento-de-datos](https://github.com/fabrizio-lanzetti/Preprocesamiento-de-datos)  
 **Notebook principal:** [`encuesta_preprocesamiento.ipynb`](https://github.com/fabrizio-lanzetti/Preprocesamiento-de-datos/blob/main/encuesta_preprocesamiento.ipynb)
@@ -12,24 +12,7 @@ Notebook de análisis y limpieza de una encuesta institucional (Google Forms u o
 - Archivo CSV de la encuesta (en el notebook original aparece como `encuestra_instituto.csv`).
 - Dimensiones de referencia: **214 filas** y **45 columnas** (variables demográficas, movilidad, trabajo, formación, tecnología, opinión sobre horarios, texto abierto, etc.).
 
-> **Nota:** La ruta de lectura en el notebook apunta a una carpeta local de Windows (`OneDrive\Desktop\...`). Para ejecutar el proyecto en otro entorno, conviene parametrizar la ruta o usar una variable de entorno / argumento.
-
----
-
-## Requisitos
-
-- Python **3.12** (según metadatos del notebook).
-- Dependencias: `pandas`, `numpy`.
-
-```bash
-pip install pandas numpy
-```
-
-Opcional: Jupyter o [Google Colab](https://colab.research.google.com/) (el notebook incluye badge “Open in Colab”).
-
----
-
-## Flujo del ETL
+## Flujo 
 
 1. **Carga**  
    `pd.read_csv(...)` → inspección con `df.info()`.
@@ -75,8 +58,6 @@ Opcional: Jupyter o [Google Colab](https://colab.research.google.com/) (el noteb
 ## Limitaciones y mejoras posibles
 
 - Las imputaciones por **moda** y valores fijos son útiles para cerrar huecos, pero **sesgan** distribuciones y correlaciones; para análisis inferencial conviene documentarlas o usar otros criterios (eliminar, categoría “Desconocido”, modelos de imputación, etc.).
-- Unificar criterios de texto (`Si` / `Sí`, mayúsculas) si se comparan respuestas entre columnas.
-- Sustituir la ruta absoluta del CSV por configuración o `pathlib` relativo al proyecto.
 
 ---
 
